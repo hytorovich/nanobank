@@ -1,5 +1,5 @@
 
-# MiniBank API
+# NanoBank API
 
 Небольшой учебный REST API на Java и Spring Boot для работы с банковскими счетами.
 
