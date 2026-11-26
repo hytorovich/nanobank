@@ -1,0 +1,50 @@
+### 1. Создать счёт
+POST http://localhost:8080/accounts
+
+### 2. Получить счёт
+GET http://localhost:8080/accounts/1
+
+### 3. Пополнение
+POST http://localhost:8080/accounts/1/deposit
+Content-Type: application/json
+
+{"amount": 500.25}
+
+### 4. Снятие
+POST http://localhost:8080/accounts/1/withdraw
+Content-Type: application/json
+
+{"amount": 200}
+
+### 5. Ошибка валидации: отрицательная сумма (400)
+POST http://localhost:8080/accounts/1/deposit
+Content-Type: application/json
+
+{"amount": -10}
+
+### 6. Ошибка валидации: сумма отсутствует (400)
+POST http://localhost:8080/accounts/1/deposit
+Content-Type: application/json
+
+{}
+
+### 7. Ошибка валидации: слишком много знаков после запятой (400)
+POST http://localhost:8080/accounts/1/deposit
+Content-Type: application/json
+
+{"amount": 0.001}
+
+### 8. Ошибка бизнес-логики: мало денег (400)
+POST http://localhost:8080/accounts/1/withdraw
+Content-Type: application/json
+
+{"amount": 10000}
+
+### 9. Ошибка бизнес-логики: неизвестный счёт (404)
+GET http://localhost:8080/accounts/999
+
+### 10. Невалидный JSON (400)
+POST http://localhost:8080/accounts/1/deposit
+Content-Type: application/json
+
+{"amount": }
