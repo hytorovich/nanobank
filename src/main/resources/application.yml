@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nanobank_dev
+    username: wallet_user
+    password: ${DB_PASSWORD}
+
+  flyway:
+    enabled: true
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+

@@ -1,50 +1,49 @@
-### 1. Создать счёт
-POST http://localhost:8080/accounts
+### NanoBank — Employee API
 
-### 2. Получить счёт
-GET http://localhost:8080/accounts/1
+@baseUrl = http://localhost:8080
+@employeeId = 2
 
-### 3. Пополнение
-POST http://localhost:8080/accounts/1/deposit
+### 1. Создать сотрудника
+POST {{baseUrl}}/employees
 Content-Type: application/json
 
-{"amount": 500.25}
+{
+  "name": "Ivan",
+  "surname": "Petrov",
+  "department": "IT",
+  "salary": 50000
+}
 
-### 4. Снятие
-POST http://localhost:8080/accounts/1/withdraw
+### 2. Получить всех сотрудников
+GET {{baseUrl}}/employees
+
+### 3. Получить сотрудника по ID
+GET {{baseUrl}}/employees/{{employeeId}}
+
+### 4. Обновить сотрудника
+PUT {{baseUrl}}/employees/{{employeeId}}
 Content-Type: application/json
 
-{"amount": 200}
+{
+  "name": "Ivan",
+  "surname": "Petrov",
+  "department": "Finance",
+  "salary": 65000
+}
 
-### 5. Ошибка валидации: отрицательная сумма (400)
-POST http://localhost:8080/accounts/1/deposit
+### 5. Удалить сотрудника
+DELETE {{baseUrl}}/employees/{{employeeId}}
+
+### 6. Проверить ошибку 404
+GET {{baseUrl}}/employees/999999
+
+### 7. Проверить валидацию — ошибка 400
+POST {{baseUrl}}/employees
 Content-Type: application/json
 
-{"amount": -10}
-
-### 6. Ошибка валидации: сумма отсутствует (400)
-POST http://localhost:8080/accounts/1/deposit
-Content-Type: application/json
-
-{}
-
-### 7. Ошибка валидации: слишком много знаков после запятой (400)
-POST http://localhost:8080/accounts/1/deposit
-Content-Type: application/json
-
-{"amount": 0.001}
-
-### 8. Ошибка бизнес-логики: мало денег (400)
-POST http://localhost:8080/accounts/1/withdraw
-Content-Type: application/json
-
-{"amount": 10000}
-
-### 9. Ошибка бизнес-логики: неизвестный счёт (404)
-GET http://localhost:8080/accounts/999
-
-### 10. Невалидный JSON (400)
-POST http://localhost:8080/accounts/1/deposit
-Content-Type: application/json
-
-{"amount": }
+{
+  "name": "",
+  "surname": "Petrov",
+  "department": "IT",
+  "salary": -1
+}
