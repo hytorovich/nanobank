@@ -17,7 +17,6 @@ public class EmployeeService {
         this.repository = repository;
     }
 
-
     public List<Employee> getAll() {
         return repository.findAll();
     }
